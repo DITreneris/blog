@@ -100,6 +100,10 @@ import {
 import { buildCloudSendCheck, buildCloudSendCheckOg } from './cloud-send-check.mjs';
 import { buildImageBriefCheck, buildImageBriefCheckOg } from './image-brief-check.mjs';
 import { buildPromptVsWorkflow, buildPromptVsWorkflowOg } from './prompt-vs-workflow.mjs';
+import {
+  buildContextArchitectSignature,
+  buildContextArchitectSignatureOg,
+} from './context-architect-signature.mjs';
 
 /** @type {Record<string, (props: object) => object>} */
 export const TEMPLATES = {
@@ -186,6 +190,8 @@ export const TEMPLATES = {
   'image-brief-check-og': buildImageBriefCheckOg,
   'prompt-vs-workflow': buildPromptVsWorkflow,
   'prompt-vs-workflow-og': buildPromptVsWorkflowOg,
+  'context-architect-signature': buildContextArchitectSignature,
+  'context-architect-signature-og': buildContextArchitectSignatureOg,
   'og-default': buildOgDefault,
   'category-default': buildCategoryDefault,
   'article-og': buildArticleOg,

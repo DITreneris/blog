@@ -33,6 +33,7 @@ clusters:
       - tokens-and-context-window-limits
       - five-levels-of-ai-control
       - context-engineering-vs-context-architecture-regulated
+      - what-a-context-architect-owns
     hub_slugs:
       - grounding-ai-outputs
       - what-is-context-architecture

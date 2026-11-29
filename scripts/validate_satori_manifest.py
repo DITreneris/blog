@@ -98,6 +98,8 @@ KNOWN_TEMPLATES = frozenset(
         "image-brief-check-og",
         "prompt-vs-workflow",
         "prompt-vs-workflow-og",
+        "context-architect-signature",
+        "context-architect-signature-og",
         "og-default",
         "category-default",
         "article-og",

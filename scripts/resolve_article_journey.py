@@ -128,12 +128,17 @@ def _prev_next(
         return None, None
     category, index = found
     slugs = reading_paths[category]
-    prev_slug = slugs[index - 1] if index > 0 else None
-    next_slug = slugs[index + 1] if index < len(slugs) - 1 else None
-    return (
-        by_slug.get(prev_slug) if prev_slug else None,
-        by_slug.get(next_slug) if next_slug else None,
-    )
+    previous = None
+    for prev_slug in reversed(slugs[:index]):
+        previous = by_slug.get(prev_slug)
+        if previous:
+            break
+    next_article = None
+    for next_slug in slugs[index + 1 :]:
+        next_article = by_slug.get(next_slug)
+        if next_article:
+            break
+    return previous, next_article
 
 
 def _first_hub(

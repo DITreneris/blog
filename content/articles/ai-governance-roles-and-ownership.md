@@ -52,7 +52,7 @@ The table below is their production RACI. Copy the shape, not the names, into yo
 
 *R = responsible, A = accountable, C = consulted, I = informed*
 
-Northline's VP Customer Success is **accountable** for go-live but does not edit prompts daily. Support ops **owns** eval pass rate and override review—they block promotion when smoke fails. Legal is **accountable** for policy pack `support-policy-2026-04`; IT **implements** retrieval boundaries so HR data never mounts on this workflow ID. Ops lead tracks override reasons and feeds the monthly [risk forum](/articles/ai-risk-review-cadence/).
+Northline's VP Customer Success is **accountable** for go-live but does not edit prompts daily. Support ops **owns** eval pass rate and override review—they block promotion when smoke fails. Legal is **accountable** for policy pack `support-policy-2026-04`; IT **implements** retrieval boundaries so HR data never mounts on this workflow ID. [What a Context Architect Owns](/articles/what-a-context-architect-owns/) splits who signs the spec from who owns the policy pack. Ops lead tracks override reasons and feeds the monthly [risk forum](/articles/ai-risk-review-cadence/).
 
 When eval case #17 failed on VIP language, the **process owner** opened the ticket; **IT** updated boundary triggers; **Legal** confirmed approved phrasing; **sponsor** was informed, not surprised in a quarterly review.
 

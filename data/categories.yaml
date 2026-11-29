@@ -26,6 +26,7 @@ categories:
     description: "Policy, risk, and operating rules for AI inside organizations."
     reading_path:
       - slug: ai-governance-roles-and-ownership
+      - slug: what-a-context-architect-owns
       - slug: data-boundaries-for-ai-agents
       - slug: audit-trails-for-ai-workflows
       - slug: ai-risk-review-cadence

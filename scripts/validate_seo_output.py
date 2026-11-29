@@ -66,15 +66,30 @@ def _published_slugs() -> list[str]:
     return sorted(slugs)
 
 
-def _draft_slugs() -> list[str]:
-    slugs: list[str] = []
+def _draft_records() -> list[tuple[str, str]]:
+    records: list[tuple[str, str]] = []
     for path in ARTICLES.glob("*.md"):
         post = frontmatter.load(path)
         meta = post.metadata or {}
         if str(meta.get("status", "published")).lower() != "draft":
             continue
-        slugs.append(str(meta.get("slug") or path.stem))
-    return sorted(slugs)
+        slug = str(meta.get("slug") or path.stem)
+        records.append((slug, post.content or ""))
+    records.sort(key=lambda item: item[0])
+    return records
+
+
+def _draft_slugs() -> list[str]:
+    return [slug for slug, _body in _draft_records()]
+
+
+def _archived_draft_slugs() -> list[str]:
+    """Merged stubs need a 301. An unpublished playbook should 404 until it ships."""
+    return [
+        slug
+        for slug, body in _draft_records()
+        if "This article is archived" in body
+    ]
 
 
 def _article_lastmod_map() -> dict[str, str]:
@@ -340,7 +355,7 @@ def main() -> int:
     errors.extend(_check_slugs_in_sitemap(_published_slugs(), "published"))
     errors.extend(_check_drafts_absent_from_sitemap(draft_slugs))
     errors.extend(_check_no_tag_html())
-    errors.extend(_check_draft_redirects(draft_slugs))
+    errors.extend(_check_draft_redirects(_archived_draft_slugs()))
 
     if errors:
         print("SEO output validation failed:", file=sys.stderr)

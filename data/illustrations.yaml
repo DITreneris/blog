@@ -1125,6 +1125,19 @@ illustrations:
     usage: [hero, og]
     status: mapped
 
+  - id: satori-what-a-context-architect-owns
+    generator: satori
+    template: context-architect-signature
+    og_template: context-architect-signature-og
+    source: Satori/what-a-context-architect-owns.png
+    slug: what-a-context-architect-owns
+    title: "What a Context Architect Owns"
+    satori_title: "What a Context Architect Owns"
+    category: AI Governance
+    subtitle: "The seat is a signature, not a prompt."
+    usage: [hero, og]
+    status: mapped
+
 category_og:
   - id: cat-og-prompt-systems
     generator: satori
