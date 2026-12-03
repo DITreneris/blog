@@ -117,6 +117,7 @@ PUBLICATION_ORDER: list[str] = [
     "how-to-write-ai-image-prompts-for-marketing",
     "video-agent-the-short-is-a-finished-file",
     "what-a-context-architect-owns",
+    "the-context-model-for-one-workflow",
 ]
 
 WAVE2_START_SLUG = "prompt-registry-playbook"
@@ -188,10 +189,11 @@ FIXED_DATES: dict[str, date] = {
     "how-to-write-ai-image-prompts-for-marketing": date(2026, 10, 24),
     "video-agent-the-short-is-a-finished-file": date(2026, 11, 7),
     "what-a-context-architect-owns": date(2026, 11, 29),
+    "the-context-model-for-one-workflow": date(2026, 12, 3),
 }
 
-# Latest allowed publish date (context-architect playbook 2026-11-29)
-PUBLISH_CUTOFF = date(2026, 11, 29)
+# Latest allowed publish date (context-model playbook 2026-12-03)
+PUBLISH_CUTOFF = date(2026, 12, 3)
 
 NORTHLINE_PART2_AFTER_PART1_DAYS = 49  # ~7 weeks
 

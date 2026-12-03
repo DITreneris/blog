@@ -299,6 +299,12 @@ def _check_no_tag_html() -> list[str]:
     return errors
 
 
+def _redirect_covers_slug(sources: list[str], slug: str) -> bool:
+    """True only when a redirect source is exactly this article URL."""
+    expected = {f"/articles/{slug}", f"/articles/{slug}/"}
+    return any(source in expected for source in sources)
+
+
 def _check_draft_redirects(slugs: list[str]) -> list[str]:
     if not slugs:
         return []
@@ -311,10 +317,9 @@ def _check_draft_redirects(slugs: list[str]) -> list[str]:
         for rule in (data.get("redirects") or [])
         if isinstance(rule, dict)
     ]
-    joined = "\n".join(sources)
     errors: list[str] = []
     for slug in slugs:
-        if slug not in joined:
+        if not _redirect_covers_slug(sources, slug):
             errors.append(f"vercel.json missing redirect source for draft slug: {slug}")
     return errors
 

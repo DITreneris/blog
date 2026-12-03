@@ -17,6 +17,7 @@ hero_caption: "This person signs what the workflow may see, and does not sign th
 hero_image: images/articles/what-a-context-architect-owns/hero.png
 key_takeaway: No signature means the title is empty. The seat does not pick the model, rewrite the prompt, or ask for a larger window.
 slug: what-a-context-architect-owns
+practical_slug: governance-raci-worksheet
 status: published
 summary: A context architect signs what one workflow may see. The spec names the source, the order, the policy, and what must never be pasted.
 tags:
@@ -59,7 +60,7 @@ Right posting:
 
 ## The seat that signs
 
-[What Is Context Architecture](/articles/what-is-context-architecture/) already decides the layers and asks for one named owner per workflow. This page names which seat that is. The filled support-reply-v3 spec is already on that page. The context architect is the person who signs it. The signature is a boundary on the paste. It is not a license to rewrite every prompt in the company. Copy the seats below. Do not copy Northline's job titles.
+[What Is Context Architecture](/articles/what-is-context-architecture/) already decides the layers and asks for one named owner per workflow. This page names which seat that is. The filled support-reply-v3 spec is already on that page. The context architect is the person who signs it. The acceptance test a proposal must pass before that signature counts is [The Context Model for One Workflow](/articles/the-context-model-for-one-workflow/). The signature is a boundary on the paste. It is not a license to rewrite every prompt in the company. Copy the seats below. Do not copy Northline's job titles.
 
 The rest of the matrix stays in [AI Governance Roles and Ownership](/articles/ai-governance-roles-and-ownership/). Legal still owns the policy pack. IT still implements retrieval. Someone other than the architect has to confirm that block holds. That confirmation sits in [Grounding AI Outputs](/articles/grounding-ai-outputs/), not on this signature. The prompt owner still writes the blocks. The agent owner still owns the tools and the stop path. Taking the title does not pull those rows onto this seat.
 

@@ -1138,6 +1138,19 @@ illustrations:
     usage: [hero, og]
     status: mapped
 
+  - id: satori-the-context-model-for-one-workflow
+    generator: satori
+    template: context-model-one-workflow
+    og_template: context-model-one-workflow-og
+    source: Satori/the-context-model-for-one-workflow.png
+    slug: the-context-model-for-one-workflow
+    title: "The Context Model for One Workflow"
+    satori_title: "The Context Model for One Workflow"
+    category: Framework
+    subtitle: "Capacity is not the boundary."
+    usage: [hero, og]
+    status: mapped
+
 category_og:
   - id: cat-og-prompt-systems
     generator: satori

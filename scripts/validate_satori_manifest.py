@@ -100,6 +100,8 @@ KNOWN_TEMPLATES = frozenset(
         "prompt-vs-workflow-og",
         "context-architect-signature",
         "context-architect-signature-og",
+        "context-model-one-workflow",
+        "context-model-one-workflow-og",
         "og-default",
         "category-default",
         "article-og",

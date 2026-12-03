@@ -101,21 +101,29 @@ def _slug_path_index(
     return None
 
 
+def _published_on_path(slugs: list[str], by_slug: dict[str, Any]) -> list[str]:
+    """Reading-path order, limited to articles that are actually on the site."""
+    return [slug for slug in slugs if slug in by_slug]
+
+
 def _path_position(
     slug: str,
     reading_paths: dict[str, list[str]],
     category_slugs: dict[str, str],
+    by_slug: dict[str, Any],
 ) -> dict | None:
     found = _slug_path_index(slug, reading_paths)
     if not found:
         return None
-    category, index = found
-    total = len(reading_paths[category])
+    category, _index = found
+    published = _published_on_path(reading_paths[category], by_slug)
+    if slug not in published:
+        return None
     return {
         "category": category,
         "category_slug": category_slugs.get(category, ""),
-        "index": index + 1,
-        "total": total,
+        "index": published.index(slug) + 1,
+        "total": len(published),
         "slug": slug,
     }
 
@@ -126,18 +134,15 @@ def _prev_next(
     found = _slug_path_index(slug, reading_paths)
     if not found:
         return None, None
-    category, index = found
-    slugs = reading_paths[category]
-    previous = None
-    for prev_slug in reversed(slugs[:index]):
-        previous = by_slug.get(prev_slug)
-        if previous:
-            break
-    next_article = None
-    for next_slug in slugs[index + 1 :]:
-        next_article = by_slug.get(next_slug)
-        if next_article:
-            break
+    category, _index = found
+    published = _published_on_path(reading_paths[category], by_slug)
+    if slug not in published:
+        return None, None
+    index = published.index(slug)
+    previous = by_slug[published[index - 1]] if index > 0 else None
+    next_article = (
+        by_slug[published[index + 1]] if index < len(published) - 1 else None
+    )
     return previous, next_article
 
 
@@ -203,6 +208,10 @@ def _resolve_practical(
     templates_by_tag: dict[str, list[Any]],
     by_slug: dict[str, Any],
 ) -> Any | None:
+    explicit = str(getattr(article, "practical_slug", "") or "").strip()
+    if explicit and explicit in by_slug:
+        return by_slug[explicit]
+
     tags = _tags(article)
     for tag in sorted(tags):
         candidates = templates_by_tag.get(tag, [])
@@ -351,7 +360,7 @@ def attach_journey_to_articles(
 
     for article in articles:
         article.path_position = _path_position(
-            article.slug, reading_paths, category_slugs
+            article.slug, reading_paths, category_slugs, by_slug
         )
         article.continue_learning = resolve_continue_learning(
             article,

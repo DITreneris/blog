@@ -104,6 +104,10 @@ import {
   buildContextArchitectSignature,
   buildContextArchitectSignatureOg,
 } from './context-architect-signature.mjs';
+import {
+  buildContextModelOneWorkflow,
+  buildContextModelOneWorkflowOg,
+} from './context-model-one-workflow.mjs';
 
 /** @type {Record<string, (props: object) => object>} */
 export const TEMPLATES = {
@@ -192,6 +196,8 @@ export const TEMPLATES = {
   'prompt-vs-workflow-og': buildPromptVsWorkflowOg,
   'context-architect-signature': buildContextArchitectSignature,
   'context-architect-signature-og': buildContextArchitectSignatureOg,
+  'context-model-one-workflow': buildContextModelOneWorkflow,
+  'context-model-one-workflow-og': buildContextModelOneWorkflowOg,
   'og-default': buildOgDefault,
   'category-default': buildCategoryDefault,
   'article-og': buildArticleOg,
